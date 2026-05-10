@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Emergency Alert 🚨</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    /* BODY */
+body{
+  background:black;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  overflow:auto;
+  color:white;
+  padding:30px 0;
+}
+
+
+
+/* ALERT BOX */
+.alert-box{
+  width:92%;
+  max-width:520px;
+  background:#1c1c1c;
+  border-radius:22px;
+  padding:28px;
+  margin-top:40px;
+  margin-bottom:40px;
+  box-shadow:0 0 20px rgba(255,255,255,0.08);
+}
+
+
+
+/* HEADER */
+.top{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:30px;
+}
+
+
+
+/* ICON */
+.icon{
+  font-size:42px;
+  color:red;
+  margin-top:5px;
+}
+
+
+
+/* TITLE */
+.title{
+  font-size:28px;
+  font-weight:bold;
+  line-height:1.2;
+}
+
+
+
+/* MESSAGE */
+.message{
+  font-size:20px;
+  line-height:1.7;
+  color:#ddd;
+}
+
+
+
+/* LOVE TEXT */
+#loveText{
+  margin-top:35px;
+  text-align:center;
+  font-size:34px;
+  font-weight:bold;
+  min-height:100px;
+  color:white;
+}
+
+
+
+/* BUTTON */
+.ok-btn{
+  margin-top:-40px;
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:16px;
+  background:#1677ff;
+  color:white;
+  font-size:26px;
+  cursor:pointer;
+}
+
+    #loveText{
+      margin-top:35px;
+      text-align:center;
+      font-size:38px;
+      font-weight:bold;
+      min-height:90px;
+      color:white;
+    }
+
+    .cursor{
+      animation:blink 0.8s infinite;
+    }
+
+    @keyframes blink{
+      50%{
+        opacity:0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="alert-box">
+
+    <div class="top">
+
+      <div class="icon">
+        ⚠
+      </div>
+
+      <div class="title">
+        Extremely Severe Alert
+      </div>
+
+    </div>
+
+    <div class="message" id="msg">
+
+  National Cyber Security Alert issued.
+  <br>
+
+  Suspicious malware activity has been detected on multiple mobile devices across India.
+  <br>
+  Users are advised to immediately inform friends and family members to stay alert and avoid unknown links or apps.
+  <br>
+  Click OK to continue security verification.
+</div>
+
+    <div id="loveText"></div>
+
+    <button class="ok-btn" onclick="showLove()">
+      OK
+    </button>
+
+  </div>
+
+
+
+  <!-- ALERT MUSIC -->
+  <!-- Upload this MP3 in same folder -->
+  <audio id="sound" loop>
+    <source src="freesound_community-emergency-alarm-69780.mp3" type="audio/mp3">
+  </audio>
+
+
+
+  <script>
+
+    // After OK clicked
+    function showLove(){
+
+      // Play alert music
+      document.getElementById("sound").play();
+
+      // Change message
+      document.getElementById("msg").innerHTML =
+      "❤️ Secret Message Opened ❤️";
+
+      // Hide button
+      document.querySelector(".ok-btn").style.display =
+      "none";
+
+      // Start typing effect
+      typeLove();
+
+    }
+
+
+
+    // Typing Animation
+    const text =
+    "I LOVE YOU BESTIE ❤️🫂<br><br>— By Priyanka";
+
+    let i = 0;
+
+    function typeLove(){
+
+      const target =
+      document.getElementById("loveText");
+
+      function typing(){
+
+        if(i < text.length){
+
+          target.innerHTML +=
+          text.charAt(i);
+
+          i++;
+
+          setTimeout(typing,120);
+
+        }else{
+
+          target.innerHTML +=
+          '<span class="cursor">|</span>';
+
+        }
+
+      }
+
+      typing();
+    }
+
+  </script>
+
+</body>
+</html>
